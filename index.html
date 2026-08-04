@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build Your Portfolio — no code needed</title>
+<style>
+  :root{
+    --bg:#0b0b0c;
+    --panel:#141416;
+    --line:#232326;
+    --lime:#e8ff47;
+    --text:#f3f3ef;
+    --muted:#8a8a8f;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Helvetica Neue',Arial,sans-serif;
+  }
+  .wrap{
+    display:grid;
+    grid-template-columns: 480px 1fr;
+    min-height:100vh;
+  }
+  @media (max-width:900px){
+    .wrap{grid-template-columns:1fr;}
+    .preview{display:none;}
+  }
+  .form-col{
+    padding:40px 36px 100px;
+    border-right:1px solid var(--line);
+    overflow-y:auto;
+    max-height:100vh;
+  }
+  .eyebrow{
+    color:var(--lime);
+    font-size:12px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    font-weight:700;
+    margin:0 0 8px;
+  }
+  h1{
+    font-size:32px;
+    line-height:1.05;
+    letter-spacing:-.02em;
+    margin:0 0 6px;
+    font-weight:800;
+  }
+  .sub{
+    color:var(--muted);
+    font-size:14px;
+    margin:0 0 36px;
+    line-height:1.5;
+  }
+  fieldset{
+    border:none;
+    padding:0;
+    margin:0 0 32px;
+  }
+  legend{
+    font-size:13px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--text);
+    padding:0 0 12px;
+    border-bottom:1px solid var(--line);
+    width:100%;
+    margin-bottom:16px;
+  }
+  label{
+    display:block;
+    font-size:12px;
+    color:var(--muted);
+    margin:14px 0 6px;
+  }
+  label:first-of-type{margin-top:0;}
+  input[type=text], input[type=url], textarea{
+    width:100%;
+    background:var(--panel);
+    border:1px solid var(--line);
+    color:var(--text);
+    padding:10px 12px;
+    font-size:14px;
+    border-radius:4px;
+    font-family:inherit;
+  }
+  input:focus, textarea:focus{
+    outline:none;
+    border-color:var(--lime);
+  }
+  textarea{resize:vertical;min-height:64px;}
+  .project-block{
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:16px;
+    margin-bottom:14px;
+    position:relative;
+  }
+  .project-block .num{
+    position:absolute;
+    top:-10px;
+    left:14px;
+    background:var(--bg);
+    padding:0 8px;
+    color:var(--lime);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.1em;
+  }
+  .remove-btn{
+    background:none;
+    border:1px solid var(--line);
+    color:var(--muted);
+    font-size:11px;
+    padding:4px 8px;
+    border-radius:4px;
+    cursor:pointer;
+    position:absolute;
+    top:12px;
+    right:12px;
+  }
+  .remove-btn:hover{border-color:#c0392b;color:#e07a6f;}
+  .add-btn{
+    background:none;
+    border:1px dashed var(--line);
+    color:var(--muted);
+    font-size:13px;
+    padding:10px;
+    width:100%;
+    border-radius:6px;
+    cursor:pointer;
+  }
+  .add-btn:hover{border-color:var(--lime);color:var(--lime);}
+  .cta-row{
+    position:sticky;
+    bottom:0;
+    background:linear-gradient(to top, var(--bg) 70%, transparent);
+    padding:24px 0 0;
+    margin-top:8px;
+  }
+  .download-btn{
+    width:100%;
+    background:var(--lime);
+    color:#0b0b0c;
+    border:none;
+    padding:16px;
+    font-size:15px;
+    font-weight:800;
+    letter-spacing:.02em;
+    border-radius:6px;
+    cursor:pointer;
+  }
+  .download-btn:hover{opacity:.9;}
+  .hint{
+    font-size:11px;
+    color:var(--muted);
+    margin-top:10px;
+    line-height:1.5;
+  }
+  .preview{
+    background:var(--bg);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:32px;
+  }
+  .preview iframe{
+    width:100%;
+    height:calc(100vh - 64px);
+    border:1px solid var(--line);
+    border-radius:8px;
+    background:#0b0b0c;
+  }
+  .preview-label{
+    position:fixed;
+    top:24px;
+    right:calc(50% - 480px + 32px + 20px);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="form-col">
+    <p class="eyebrow">Portfolio Generator</p>
+    <h1>Fill it in.<br>Download it done.</h1>
+    <p class="sub">No code, no GitHub, no design tool. Fill the fields on the left, watch it build itself on the right, hit download when it looks right.</p>
+
+    <fieldset>
+      <legend>You</legend>
+      <label>Full name</label>
+      <input type="text" id="f_name" value="Meera Kapoor">
+      <label>Role / tagline</label>
+      <input type="text" id="f_role" value="Marketing Manager · Brand & Growth">
+      <label>About you (2–4 sentences)</label>
+      <textarea id="f_about">I build brand campaigns that don't get skipped. 6 years across FMCG, D2C and real estate, with a soft spot for launches nobody thought would work.</textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>Worked With</legend>
+      <label>Brand names, comma separated</label>
+      <input type="text" id="f_workedwith" value="Nykaa, Swiggy, Titan, Zomato">
+    </fieldset>
+
+    <fieldset>
+      <legend>Projects</legend>
+      <div id="projects-container"></div>
+      <button type="button" class="add-btn" id="add-project">+ Add another project</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>Past Role</legend>
+      <label>Company</label>
+      <input type="text" id="f_pastco" value="Orange Retail Group">
+      <label>Title</label>
+      <input type="text" id="f_pasttitle" value="Deputy Manager, Marketing">
+      <label>What you did there</label>
+      <textarea id="f_pastdesc">Owned marketing across 3 verticals — built the playbook the team still uses.</textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>Education & Certifications</legend>
+      <label>One per line</label>
+      <textarea id="f_edu" style="min-height:80px">MSc Marketing, Kingston University London
+Google Analytics Certified
+HubSpot Content Marketing</textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>Skills</legend>
+      <label>Comma separated</label>
+      <input type="text" id="f_skills" value="Campaign Strategy, Content, Brand Partnerships, Performance Marketing, Copywriting">
+    </fieldset>
+
+    <fieldset>
+      <legend>Social Presence</legend>
+      <label>Instagram URL</label>
+      <input type="url" id="f_ig" value="https://instagram.com/yourhandle">
+      <label>LinkedIn URL</label>
+      <input type="url" id="f_li" value="https://linkedin.com/in/yourname">
+      <label>Email</label>
+      <input type="text" id="f_email" value="you@email.com">
+    </fieldset>
+
+    <div class="cta-row">
+      <button class="download-btn" id="download-btn">Download My Portfolio</button>
+      <p class="hint">This downloads one file: index.html. Upload it anywhere that hosts a website — GitHub Pages, Netlify Drop, or send it to your web person. It works standalone, no build step.</p>
+    </div>
+  </div>
+
+  <div class="preview">
+    <iframe id="preview-frame"></iframe>
+  </div>
+</div>
+
+<script>
+const projectsContainer = document.getElementById('projects-container');
+let projectCount = 0;
+
+const defaultProjects = [
+  {title:"Nykaa Launch Campaign", desc:"Led the 6-week teaser-to-launch push for a new category line. 40% above target reach.", img:"https://picsum.photos/seed/proj1/600/400"},
+  {title:"Swiggy Festive Push", desc:"Wrote and produced the festive UGC brief that became the brand's top-performing reel of the quarter.", img:"https://picsum.photos/seed/proj2/600/400"},
+  {title:"Titan Retail Activation", desc:"Designed the in-store experience concept for 12 flagship stores across 4 cities.", img:"https://picsum.photos/seed/proj3/600/400"}
+];
+
+function addProject(data){
+  projectCount++;
+  const id = projectCount;
+  const div = document.createElement('div');
+  div.className = 'project-block';
+  div.dataset.id = id;
+  div.innerHTML = `
+    <span class="num">PROJECT ${id}</span>
+    <button type="button" class="remove-btn" data-remove="${id}">Remove</button>
+    <label>Project title</label>
+    <input type="text" class="p-title" value="${data?.title || ''}">
+    <label>What you did / result</label>
+    <textarea class="p-desc">${data?.desc || ''}</textarea>
+    <label>Image URL (optional — placeholder used if blank)</label>
+    <input type="url" class="p-img" value="${data?.img || ''}">
+  `;
+  projectsContainer.appendChild(div);
+  div.querySelector('[data-remove]').addEventListener('click', () => {
+    div.remove();
+    renderPreview();
+  });
+  div.querySelectorAll('input,textarea').forEach(el => el.addEventListener('input', renderPreview));
+}
+
+defaultProjects.forEach(addProject);
+document.getElementById('add-project').addEventListener('click', () => {
+  addProject();
+  renderPreview();
+});
+
+function esc(s){
+  return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function getData(){
+  const projects = Array.from(document.querySelectorAll('.project-block')).map(b => ({
+    title: b.querySelector('.p-title').value,
+    desc: b.querySelector('.p-desc').value,
+    img: b.querySelector('.p-img').value || `https://picsum.photos/seed/${b.dataset.id}/600/400`
+  }));
+  return {
+    name: document.getElementById('f_name').value,
+    role: document.getElementById('f_role').value,
+    about: document.getElementById('f_about').value,
+    workedwith: document.getElementById('f_workedwith').value.split(',').map(s=>s.trim()).filter(Boolean),
+    projects,
+    pastco: document.getElementById('f_pastco').value,
+    pasttitle: document.getElementById('f_pasttitle').value,
+    pastdesc: document.getElementById('f_pastdesc').value,
+    edu: document.getElementById('f_edu').value.split('\n').map(s=>s.trim()).filter(Boolean),
+    skills: document.getElementById('f_skills').value.split(',').map(s=>s.trim()).filter(Boolean),
+    ig: document.getElementById('f_ig').value,
+    li: document.getElementById('f_li').value,
+    email: document.getElementById('f_email').value
+  };
+}
+
+function buildSite(d){
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${esc(d.name)} — Portfolio</title>
+<style>
+  :root{--bg:#0b0b0c;--panel:#141416;--line:#232326;--lime:#e8ff47;--text:#f3f3ef;--muted:#8a8a8f;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:'Helvetica Neue',Arial,sans-serif;line-height:1.6;}
+  section{max-width:860px;margin:0 auto;padding:80px 24px;border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  .hero{padding-top:120px;padding-bottom:100px;}
+  .eyebrow{color:var(--lime);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin:0 0 14px;}
+  h1{font-size:clamp(36px,6vw,64px);line-height:1.02;letter-spacing:-.02em;margin:0 0 18px;font-weight:800;}
+  h2{font-size:24px;letter-spacing:-.01em;margin:0 0 28px;font-weight:800;}
+  .role{color:var(--muted);font-size:18px;margin:0;}
+  .about-text{font-size:17px;max-width:640px;color:#d8d8d4;}
+  .chip-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;}
+  .chip{border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:13px;color:var(--muted);}
+  .project{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:24px;}
+  .project img{width:100%;height:280px;object-fit:cover;display:block;}
+  .project-body{padding:24px;}
+  .project-body h3{margin:0 0 10px;font-size:19px;font-weight:800;}
+  .project-body p{margin:0;color:var(--muted);font-size:15px;}
+  .past-role{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:28px;}
+  .past-role .co{color:var(--lime);font-weight:800;font-size:15px;margin:0 0 4px;}
+  .past-role .title{color:var(--muted);font-size:14px;margin:0 0 14px;}
+  ul.edu{list-style:none;padding:0;margin:0;}
+  ul.edu li{padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;color:#d8d8d4;}
+  ul.edu li:last-child{border-bottom:none;}
+  .social-row{display:flex;gap:16px;flex-wrap:wrap;}
+  .social-row a{color:var(--text);border:1px solid var(--line);padding:12px 20px;border-radius:6px;text-decoration:none;font-size:14px;font-weight:700;}
+  .social-row a:hover{border-color:var(--lime);color:var(--lime);}
+  footer{text-align:center;padding:40px 24px;color:var(--muted);font-size:12px;}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <p class="eyebrow">Portfolio</p>
+  <h1>${esc(d.name)}</h1>
+  <p class="role">${esc(d.role)}</p>
+</section>
+
+<section>
+  <h2>About</h2>
+  <p class="about-text">${esc(d.about)}</p>
+</section>
+
+${d.workedwith.length ? `<section>
+  <h2>Worked With</h2>
+  <div class="chip-row">
+    ${d.workedwith.map(w => `<span class="chip">${esc(w)}</span>`).join('\n    ')}
+  </div>
+</section>` : ''}
+
+<section>
+  <h2>Projects</h2>
+  ${d.projects.map(p => `<div class="project">
+    <img src="${esc(p.img)}" alt="${esc(p.title)}">
+    <div class="project-body">
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.desc)}</p>
+    </div>
+  </div>`).join('\n  ')}
+</section>
+
+<section>
+  <h2>Past Role</h2>
+  <div class="past-role">
+    <p class="co">${esc(d.pastco)}</p>
+    <p class="title">${esc(d.pasttitle)}</p>
+    <p>${esc(d.pastdesc)}</p>
+  </div>
+</section>
+
+${d.edu.length ? `<section>
+  <h2>Education & Certifications</h2>
+  <ul class="edu">
+    ${d.edu.map(e => `<li>${esc(e)}</li>`).join('\n    ')}
+  </ul>
+</section>` : ''}
+
+${d.skills.length ? `<section>
+  <h2>Skills</h2>
+  <div class="chip-row">
+    ${d.skills.map(s => `<span class="chip">${esc(s)}</span>`).join('\n    ')}
+  </div>
+</section>` : ''}
+
+<section>
+  <h2>Get in Touch</h2>
+  <div class="social-row">
+    ${d.ig ? `<a href="${esc(d.ig)}" target="_blank">Instagram</a>` : ''}
+    ${d.li ? `<a href="${esc(d.li)}" target="_blank">LinkedIn</a>` : ''}
+    ${d.email ? `<a href="mailto:${esc(d.email)}">${esc(d.email)}</a>` : ''}
+  </div>
+</section>
+
+<footer>Built with the Working Girl portfolio generator</footer>
+
+</body>
+</html>`;
+}
+
+function renderPreview(){
+  const html = buildSite(getData());
+  const frame = document.getElementById('preview-frame');
+  frame.srcdoc = html;
+}
+
+document.querySelectorAll('.form-col input, .form-col textarea').forEach(el => {
+  el.addEventListener('input', renderPreview);
+});
+
+document.getElementById('download-btn').addEventListener('click', () => {
+  const html = buildSite(getData());
+  const blob = new Blob([html], {type:'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'index.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+});
+
+renderPreview();
+</script>
+</body>
+</html>
